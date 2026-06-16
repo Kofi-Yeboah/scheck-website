@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Stodio Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* CONTACT HERO / FORM SECTION */
+    .contact-section {
+      padding: 120px 0 80px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      min-height: 600px;
+    }
+
+    .contact-form-card {
+      background: var(--white);
+      border: 1px solid #eee;
+      border-radius: 20px;
+      padding: 56px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-form-card h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(40px, 5vw, 64px);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 16px;
+    }
+
+    .contact-form-card > p {
+      font-size: 16px;
+      color: var(--gray-text);
+      line-height: 1.7;
+      margin-bottom: 40px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-row .form-group {
+      margin-bottom: 0;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--black);
+    }
+
+    .form-group label .required {
+      color: var(--red);
+      margin-left: 2px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 16px 20px;
+      border: 1px solid #e5e5e5;
+      border-radius: 12px;
+      font-size: 15px;
+      font-family: var(--font-body);
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      color: var(--black);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--black);
+      box-shadow: 0 0 0 3px rgba(10, 10, 10, 0.05);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: #bbb;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 140px;
+    }
+
+    .form-submit-btn {
+      width: 100%;
+      padding: 18px;
+      background: var(--black);
+      color: var(--white);
+      border: none;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      font-family: var(--font-body);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .form-submit-btn:hover {
+      background: #222;
+      transform: translateY(-1px);
+    }
+
+    /* CONTACT IMAGE */
+    .contact-image {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, #2a1a3e 0%, #1a1a2e 20%, #4a2040 40%, #c97040 60%, #e8a060 75%, #6060c0 90%, #2020a0 100%);
+      min-height: 500px;
+    }
+
+    .contact-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* OFFICE LOCATIONS */
+    .locations-section {
+      background: var(--black);
+      color: var(--white);
+      border-radius: 20px;
+      margin: 0 12px;
+      padding: 80px 0;
+    }
+
+    .locations-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 48px;
+      color: var(--white);
+    }
+
+    .locations-label .dot {
+      width: 18px;
+      height: 18px;
+      background: var(--red);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .location-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: baseline;
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .location-row:first-of-type {
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .location-name {
+      font-family: var(--font-heading);
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .location-address {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    /* CTA SECTION */
+    .cta-section {
+      padding: 120px 0;
+      text-align: center;
+    }
+
+    .cta-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .cta-label .dot {
+      width: 18px;
+      height: 18px;
+      background: var(--red);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .cta-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(40px, 6vw, 80px);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 40px;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-image { min-height: 400px; }
+      .location-row { grid-template-columns: 1fr; gap: 8px; }
+      .location-address { text-align: left; }
+    }
+
+    @media (max-width: 768px) {
+      .form-row { grid-template-columns: 1fr; }
+      .contact-form-card { padding: 32px 24px; }
+      .locations-section { margin: 0 8px; padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 10C12 10 16 6 20 10C24 14 20 18 20 18C20 18 24 14 28 18C32 22 28 26 28 26" stroke="#C4413A" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M12 18C12 18 16 14 20 18C24 22 20 26 20 26C20 26 24 22 28 26C32 30 28 34 28 34" stroke="#C4413A" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">Studio</a>
+        <a href="works.html">Projects</a>
+        <a href="contact.html" class="active">Contact</a>
+      </div>
+      <a href="contact.html" class="nav-cta">
+        <span class="nav-cta-avatar">S</span>
+        Book A Intro <span class="nav-cta-arrow">&#8599;</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- CONTACT FORM + IMAGE -->
+  <section class="contact-section">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-form-card" data-anim="fade-up">
+          <h1>Let's Talk</h1>
+          <p>Book a 30-minute call and discover a new way to recruit top talent.</p>
+          <form onsubmit="return false;">
+            <div class="form-row">
+              <div class="form-group">
+                <label>First Name <span class="required">*</span></label>
+                <input type="text" placeholder="Enter your name" />
+              </div>
+              <div class="form-group">
+                <label>Last Name <span class="required">*</span></label>
+                <input type="text" placeholder="Enter your name" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Email <span class="required">*</span></label>
+              <input type="email" placeholder="Enter Your Email" />
+            </div>
+            <div class="form-group">
+              <label>Write Message</label>
+              <textarea placeholder="How can we help you? Feel free to get in touch!"></textarea>
+            </div>
+            <button type="submit" class="form-submit-btn">Submit Message <span>&#8599;</span></button>
+          </form>
+        </div>
+        <div class="contact-image" data-anim="fade-up" data-delay="0.2">
+          <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?w=800&q=80" alt="Contact" loading="eager" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFICE LOCATIONS -->
+  <section class="locations-section">
+    <div class="container">
+      <div class="locations-label" data-anim="fade-up">
+        <span class="dot">&#10010;</span> Our Office Locations
+      </div>
+
+      <div class="location-row" data-anim="fade-up" data-delay="0.1">
+        <div class="location-name">Brooklyn Navy Yard</div>
+        <div class="location-address">Industry City, 220 36th St, Brooklyn,<br>NY 11232, USA</div>
+      </div>
+
+      <div class="location-row" data-anim="fade-up" data-delay="0.2">
+        <div class="location-name">Kreuzberg District</div>
+        <div class="location-address">Factory G&ouml;rlitzer Park,<br>Lohm&uuml;hlenstra&szlig;e 65, 12435 Berlin, Germany</div>
+      </div>
+
+      <div class="location-row" data-anim="fade-up" data-delay="0.3">
+        <div class="location-name">Shibuya Crossing Area</div>
+        <div class="location-address">The Foundry Shibuya, 2-1 Udagawacho,<br>Shibuya City, Tokyo 150-0042, Japan</div>
+      </div>
+
+      <div class="location-row" data-anim="fade-up" data-delay="0.4">
+        <div class="location-name">Surry Hills</div>
+        <div class="location-address">The Commons, 388 George St,<br>Sydney NSW 2000, Australia</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-label" data-anim="fade-up">
+        <span class="dot">&#10010;</span> Get Started
+      </div>
+      <h2 class="cta-heading" data-anim="fade-up" data-delay="0.1">Transform Your<br>Ideas Today</h2>
+      <a href="contact.html" class="btn-red" data-anim="fade-up" data-delay="0.2">Book a Consultation <span>&#8599;</span></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-newsletter">
+          <h3>Stay updated with Rise news</h3>
+          <form class="footer-email-form" onsubmit="return false;">
+            <input type="email" placeholder="Enter your email" />
+            <button type="submit">&#8599;</button>
+          </form>
+          <div class="footer-social">
+            <a href="#">in</a><a href="#">&#9737;</a><a href="#">f</a><a href="#">&#120143;</a><a href="#">&#9654;</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">Studio</a>
+          <a href="works.html">Projects</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-logo-text">STODIO AGENCY</div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; Stodio | Designed By <a href="#">Codexzel</a> - Powered By <a href="#">Webflow.</a></p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="animations.js"></script>
+</body>
+</html>

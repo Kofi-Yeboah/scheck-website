@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Works - Stodio Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .works-filter {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .works-filter button {
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      border: 1px solid #ddd;
+      transition: all 0.2s;
+      color: var(--gray-text);
+    }
+
+    .works-filter button:hover,
+    .works-filter button.active {
+      background: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    .works-masonry {
+      padding: 80px 0 120px;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+
+    .work-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .work-card:nth-child(even) {
+      margin-top: 60px;
+    }
+
+    .work-card-img {
+      width: 100%;
+      height: 480px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: #111;
+      position: relative;
+    }
+
+    .work-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s ease;
+    }
+
+    .work-card:hover .work-card-img img {
+      transform: scale(1.05);
+    }
+
+    .work-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.7) 100%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 32px;
+      border-radius: 20px;
+    }
+
+    .work-card:hover .work-card-overlay {
+      opacity: 1;
+    }
+
+    .work-card-overlay-text {
+      color: var(--white);
+    }
+
+    .work-card-overlay-text p {
+      font-size: 14px;
+      opacity: 0.7;
+      margin-bottom: 4px;
+    }
+
+    .work-card-overlay-text h3 {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .work-card-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 20px 4px 0;
+    }
+
+    .work-card-title {
+      font-family: var(--font-heading);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .work-card-cat {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gray-text);
+    }
+
+    .work-card-tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 0 4px;
+    }
+
+    .work-card-tags span {
+      font-size: 12px;
+      padding: 5px 12px;
+      border-radius: 50px;
+      border: 1px solid #e0e0e0;
+      color: var(--gray-text);
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: var(--black);
+      color: var(--white);
+      padding: 60px 0;
+      border-radius: 20px;
+      margin: 0 12px 80px;
+    }
+
+    .stats-bar-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+
+    .stats-bar-item h3 {
+      font-family: var(--font-heading);
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .stats-bar-item p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* CTA */
+    .cta-section {
+      padding: 80px 0 120px;
+      text-align: center;
+    }
+
+    .cta-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(40px, 6vw, 72px);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 1024px) {
+      .works-grid { grid-template-columns: 1fr; }
+      .work-card:nth-child(even) { margin-top: 0; }
+      .stats-bar-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .work-card-img { height: 320px; }
+      .stats-bar-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 10C12 10 16 6 20 10C24 14 20 18 20 18C20 18 24 14 28 18C32 22 28 26 28 26" stroke="#C4413A" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M12 18C12 18 16 14 20 18C24 22 20 26 20 26C20 26 24 22 28 26C32 30 28 34 28 34" stroke="#C4413A" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">Studio</a>
+        <a href="works.html" class="active">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a href="contact.html" class="nav-cta">
+        <span class="nav-cta-avatar">S</span>
+        Book A Intro <span class="nav-cta-arrow">&#8599;</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-hero-label" data-anim="fade-up">Selected Work</p>
+      <h1 data-anim="fade-up" data-delay="0.1">Projects that speak <em>louder than portfolios.</em></h1>
+      <p class="page-hero-desc" data-anim="fade-up" data-delay="0.2">A curated selection of our most impactful work across branding, product design, web development, and creative campaigns.</p>
+      <div class="works-filter" data-anim="fade-up" data-delay="0.3">
+        <button class="active">All</button>
+        <button>Branding</button>
+        <button>UI/UX Design</button>
+        <button>Web Development</button>
+        <button>Creative Campaign</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKS GRID -->
+  <section class="works-masonry">
+    <div class="container">
+      <div class="works-grid">
+        <a href="#" class="work-card" data-anim="fade-up" data-delay="0.1">
+          <div class="work-card-img">
+            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=800&q=80&fit=crop" alt="Xenitho" />
+            <div class="work-card-overlay">
+              <div class="work-card-overlay-text">
+                <p>Visual Storytelling</p>
+                <h3>Xenitho</h3>
+              </div>
+            </div>
+          </div>
+          <div class="work-card-info">
+            <span class="work-card-title">Xenitho</span>
+            <span class="work-card-cat">Visual Storytelling</span>
+          </div>
+          <div class="work-card-tags">
+            <span>Branding</span><span>Photography</span><span>Strategy</span>
+          </div>
+        </a>
+
+        <a href="#" class="work-card" data-anim="fade-up" data-delay="0.2">
+          <div class="work-card-img">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80&fit=crop" alt="Aethelgard" />
+            <div class="work-card-overlay">
+              <div class="work-card-overlay-text">
+                <p>Web Design</p>
+                <h3>Aethelgard</h3>
+              </div>
+            </div>
+          </div>
+          <div class="work-card-info">
+            <span class="work-card-title">Aethelgard</span>
+            <span class="work-card-cat">Web Design</span>
+          </div>
+          <div class="work-card-tags">
+            <span>UI/UX</span><span>Development</span><span>Webflow</span>
+          </div>
+        </a>
+
+        <a href="#" class="work-card" data-anim="fade-up" data-delay="0.1">
+          <div class="work-card-img">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800&q=80&fit=crop" alt="Kryonix" style="filter: blur(1px) contrast(1.05);" />
+            <div class="work-card-overlay">
+              <div class="work-card-overlay-text">
+                <p>Product Interface</p>
+                <h3>Kryonix</h3>
+              </div>
+            </div>
+          </div>
+          <div class="work-card-info">
+            <span class="work-card-title">Kryonix</span>
+            <span class="work-card-cat">Product Interface (UI)</span>
+          </div>
+          <div class="work-card-tags">
+            <span>Mobile App</span><span>UI Design</span><span>Prototyping</span>
+          </div>
+        </a>
+
+        <a href="#" class="work-card" data-anim="fade-up" data-delay="0.2">
+          <div class="work-card-img">
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=800&q=80&fit=crop" alt="Luminaura" style="filter: saturate(1.3) hue-rotate(20deg);" />
+            <div class="work-card-overlay">
+              <div class="work-card-overlay-text">
+                <p>Visual Storytelling</p>
+                <h3>Luminaura</h3>
+              </div>
+            </div>
+          </div>
+          <div class="work-card-info">
+            <span class="work-card-title">Luminaura</span>
+            <span class="work-card-cat">Visual Storytelling</span>
+          </div>
+          <div class="work-card-tags">
+            <span>Brand Identity</span><span>Photography</span>
+          </div>
+        </a>
+
+        <a href="#" class="work-card" data-anim="fade-up" data-delay="0.1">
+          <div class="work-card-img">
+            <img src="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=800&q=80&fit=crop" alt="Vyntage" />
+            <div class="work-card-overlay">
+              <div class="work-card-overlay-text">
+                <p>Creative Campaign</p>
+                <h3>Vyntage</h3>
+              </div>
+            </div>
+          </div>
+          <div class="work-card-info">
+            <span class="work-card-title">Vyntage</span>
+            <span class="work-card-cat">Creative Campaign</span>
+          </div>
+          <div class="work-card-tags">
+            <span>Campaign</span><span>Social Media</span><span>Video</span>
+          </div>
+        </a>
+
+        <a href="#" class="work-card" data-anim="fade-up" data-delay="0.2">
+          <div class="work-card-img">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=800&q=80&fit=crop" alt="Nebulith" />
+            <div class="work-card-overlay">
+              <div class="work-card-overlay-text">
+                <p>SaaS Platform</p>
+                <h3>Nebulith</h3>
+              </div>
+            </div>
+          </div>
+          <div class="work-card-info">
+            <span class="work-card-title">Nebulith</span>
+            <span class="work-card-cat">SaaS Platform</span>
+          </div>
+          <div class="work-card-tags">
+            <span>Dashboard</span><span>UI/UX</span><span>React</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar" data-anim="fade-up">
+    <div class="container">
+      <div class="stats-bar-grid">
+        <div class="stats-bar-item" data-anim="fade-up" data-delay="0.1">
+          <h3>30+</h3>
+          <p>Projects Delivered</p>
+        </div>
+        <div class="stats-bar-item" data-anim="fade-up" data-delay="0.2">
+          <h3>12</h3>
+          <p>Countries Served</p>
+        </div>
+        <div class="stats-bar-item" data-anim="fade-up" data-delay="0.3">
+          <h3>100%</h3>
+          <p>Client Satisfaction</p>
+        </div>
+        <div class="stats-bar-item" data-anim="fade-up" data-delay="0.4">
+          <h3>8+</h3>
+          <p>Years of Expertise</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="section-label" data-anim="fade-up" style="justify-content: center;"><span class="dot">+</span> Start a Project</div>
+      <h2 class="cta-heading" data-anim="fade-up" data-delay="0.1">Have a project<br>in mind?</h2>
+      <a href="contact.html" class="btn-primary" data-anim="fade-up" data-delay="0.2" style="font-size: 16px; padding: 18px 36px;">Let's Talk <span class="arrow-icon">&#8599;</span></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-newsletter">
+          <h3>Stay updated with Rise news</h3>
+          <form class="footer-email-form" onsubmit="return false;">
+            <input type="email" placeholder="Enter your email" />
+            <button type="submit">&#8599;</button>
+          </form>
+          <div class="footer-social">
+            <a href="#">in</a><a href="#">&#9737;</a><a href="#">f</a><a href="#">&#120143;</a><a href="#">&#9654;</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">Studio</a>
+          <a href="works.html">Projects</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-logo-text">STODIO AGENCY</div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; Stodio | Designed By <a href="#">Codexzel</a> - Powered By <a href="#">Webflow.</a></p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="animations.js"></script>
+  <script>
+    document.querySelectorAll('.works-filter button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.works-filter button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

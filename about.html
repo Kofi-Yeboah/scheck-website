@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Stodio Agency</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ABOUT PAGE SPECIFIC */
+    .about-story {
+      padding: 100px 0;
+    }
+
+    .about-story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .about-story-img {
+      border-radius: 20px;
+      overflow: hidden;
+      height: 520px;
+      position: relative;
+    }
+
+    .about-story-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .about-story-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      border: 1px solid rgba(0,0,0,0.06);
+      pointer-events: none;
+    }
+
+    .about-story-content h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .about-story-content p {
+      font-size: 16px;
+      color: var(--gray-text);
+      line-height: 1.8;
+      margin-bottom: 16px;
+    }
+
+    .about-story-content p strong {
+      color: var(--black);
+    }
+
+    /* VALUES */
+    .values-section {
+      padding: 100px 0 120px;
+      background: var(--gray-bg);
+      border-radius: 20px;
+      margin: 0 12px;
+    }
+
+    .values-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      margin-bottom: 60px;
+      max-width: 600px;
+    }
+
+    .values-heading em {
+      font-style: italic;
+      color: var(--gray-light);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .value-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 40px 32px;
+      transition: transform 0.3s;
+    }
+
+    .value-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .value-icon {
+      width: 56px;
+      height: 56px;
+      background: rgba(196, 65, 58, 0.08);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      font-size: 24px;
+      color: var(--red);
+    }
+
+    .value-card h3 {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .value-card p {
+      font-size: 14px;
+      color: var(--gray-text);
+      line-height: 1.7;
+    }
+
+    /* TEAM */
+    .team-section {
+      padding: 120px 0;
+    }
+
+    .team-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .team-sub {
+      font-size: 16px;
+      color: var(--gray-text);
+      margin-bottom: 60px;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .team-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .team-card-img {
+      height: 380px;
+      overflow: hidden;
+    }
+
+    .team-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease, filter 0.6s ease;
+    }
+
+    .team-card:hover .team-card-img img {
+      transform: scale(1.06);
+    }
+
+    .team-card-info {
+      padding: 20px 0 0;
+    }
+
+    .team-card-name {
+      font-family: var(--font-heading);
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .team-card-role {
+      font-size: 13px;
+      color: var(--gray-text);
+    }
+
+    /* PROCESS */
+    .process-section {
+      padding: 100px 0 120px;
+      background: var(--black);
+      color: var(--white);
+      border-radius: 20px;
+      margin: 0 12px;
+    }
+
+    .process-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(32px, 4vw, 48px);
+      font-weight: 700;
+      margin-bottom: 60px;
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+    }
+
+    .process-step {
+      padding: 40px 32px;
+      border-left: 1px solid rgba(255,255,255,0.1);
+      position: relative;
+    }
+
+    .process-step:first-child {
+      border-left: none;
+    }
+
+    .process-num {
+      font-family: var(--font-heading);
+      font-size: 64px;
+      font-weight: 800;
+      color: rgba(255,255,255,0.06);
+      line-height: 1;
+      margin-bottom: 24px;
+    }
+
+    .process-step h3 {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .process-step p {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.7;
+    }
+
+    /* CTA */
+    .cta-section {
+      padding: 120px 0;
+      text-align: center;
+    }
+
+    .cta-heading {
+      font-family: var(--font-heading);
+      font-size: clamp(40px, 6vw, 80px);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 36px;
+    }
+
+    @media (max-width: 1024px) {
+      .about-story-grid { grid-template-columns: 1fr; gap: 40px; }
+      .values-grid { grid-template-columns: 1fr; max-width: 500px; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .team-grid { grid-template-columns: 1fr; max-width: 400px; }
+      .process-grid { grid-template-columns: 1fr; }
+      .process-step { border-left: none; border-top: 1px solid rgba(255,255,255,0.1); }
+      .process-step:first-child { border-top: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 10C12 10 16 6 20 10C24 14 20 18 20 18C20 18 24 14 28 18C32 22 28 26 28 26" stroke="#C4413A" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M12 18C12 18 16 14 20 18C24 22 20 26 20 26C20 26 24 22 28 26C32 30 28 34 28 34" stroke="#C4413A" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html" class="active">Studio</a>
+        <a href="works.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <a href="contact.html" class="nav-cta">
+        <span class="nav-cta-avatar">S</span>
+        Book A Intro <span class="nav-cta-arrow">&#8599;</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="page-hero-label" data-anim="fade-up">The Studio</p>
+      <h1 data-anim="fade-up" data-delay="0.1">We design with intention <em>and build with precision.</em></h1>
+      <p class="page-hero-desc" data-anim="fade-up" data-delay="0.2">We're a tight-knit team of designers, strategists, and developers obsessed with creating digital products that move the needle for ambitious brands.</p>
+    </div>
+  </section>
+
+  <!-- STORY -->
+  <section class="about-story">
+    <div class="container">
+      <div class="about-story-grid">
+        <div class="about-story-img" data-anim="fade-right">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80&fit=crop" alt="Our team collaborating" />
+        </div>
+        <div class="about-story-content">
+          <div class="section-label" data-anim="fade-up"><span class="dot">+</span> Our Story</div>
+          <h2 data-anim="fade-up" data-delay="0.1">Born from a belief that design should drive business, not just decorate it.</h2>
+          <p data-anim="fade-up" data-delay="0.2"><strong>Stodio started in 2017</strong> as a two-person operation with a single laptop and a shared conviction: brands deserve better than templates. What began as freelance design work quickly evolved into a full-service creative agency.</p>
+          <p data-anim="fade-up" data-delay="0.3">Today, we partner with startups and enterprise clients across 12 countries, delivering branding, UI/UX design, and development that performs. We've been recognized in the top 1% of design professionals globally.</p>
+          <p data-anim="fade-up" data-delay="0.4">Every project we take on starts with one question: <strong>"How does this move the business forward?"</strong> Design without strategy is just decoration — and we don't do decoration.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="values-section">
+    <div class="container">
+      <div class="section-label" data-anim="fade-up"><span class="dot">+</span> What We Stand For</div>
+      <h2 class="values-heading" data-anim="fade-up" data-delay="0.1">Our values shape every pixel <em>and every partnership.</em></h2>
+      <div class="values-grid">
+        <div class="value-card" data-anim="fade-up" data-delay="0.1">
+          <div class="value-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <h3>Craft Over Convention</h3>
+          <p>We don't follow trends — we follow logic. Every decision is rooted in strategy, validated by research, and refined through obsessive iteration.</p>
+        </div>
+        <div class="value-card" data-anim="fade-up" data-delay="0.2">
+          <div class="value-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+          </div>
+          <h3>Radical Transparency</h3>
+          <p>No fluff, no buzzwords. We communicate directly, price honestly, and share our process in real time so you always know where things stand.</p>
+        </div>
+        <div class="value-card" data-anim="fade-up" data-delay="0.3">
+          <div class="value-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h3>Speed Without Sacrifice</h3>
+          <p>Fast doesn't mean sloppy. Our systems are built to deliver world-class work at startup speed — without cutting corners on quality or detail.</p>
+        </div>
+        <div class="value-card" data-anim="fade-up" data-delay="0.1">
+          <div class="value-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          </div>
+          <h3>Partnership, Not Service</h3>
+          <p>We embed into your team, not above it. Your goals become our goals. We celebrate your wins because they're ours too.</p>
+        </div>
+        <div class="value-card" data-anim="fade-up" data-delay="0.2">
+          <div class="value-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Results Over Awards</h3>
+          <p>Pretty designs that don't perform aren't good design. We measure our success by your metrics — conversions, engagement, and growth.</p>
+        </div>
+        <div class="value-card" data-anim="fade-up" data-delay="0.3">
+          <div class="value-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          </div>
+          <h3>Global Mindset</h3>
+          <p>Serving clients across 12 countries has taught us to design for diverse audiences, cultures, and contexts — creating work that resonates universally.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team-section">
+    <div class="container">
+      <div class="section-label" data-anim="fade-up"><span class="dot">+</span> The Team</div>
+      <h2 class="team-heading" data-anim="fade-up" data-delay="0.1">The people behind the pixels</h2>
+      <p class="team-sub" data-anim="fade-up" data-delay="0.15">A lean team of specialists who bring design, strategy, and technology together under one roof.</p>
+      <div class="team-grid">
+        <div class="team-card" data-anim="fade-up" data-delay="0.1">
+          <div class="team-card-img">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=80&fit=crop" alt="Marcus Chen" />
+          </div>
+          <div class="team-card-info">
+            <div class="team-card-name">Marcus Chen</div>
+            <div class="team-card-role">Founder & Creative Director</div>
+          </div>
+        </div>
+        <div class="team-card" data-anim="fade-up" data-delay="0.2">
+          <div class="team-card-img">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&q=80&fit=crop" alt="Sofia Reeves" />
+          </div>
+          <div class="team-card-info">
+            <div class="team-card-name">Sofia Reeves</div>
+            <div class="team-card-role">Head of Design</div>
+          </div>
+        </div>
+        <div class="team-card" data-anim="fade-up" data-delay="0.3">
+          <div class="team-card-img">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=500&q=80&fit=crop" alt="James Okoro" />
+          </div>
+          <div class="team-card-info">
+            <div class="team-card-name">James Okoro</div>
+            <div class="team-card-role">Lead Developer</div>
+          </div>
+        </div>
+        <div class="team-card" data-anim="fade-up" data-delay="0.4">
+          <div class="team-card-img">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&q=80&fit=crop" alt="Lena Park" />
+          </div>
+          <div class="team-card-info">
+            <div class="team-card-name">Lena Park</div>
+            <div class="team-card-role">Brand Strategist</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="process-section">
+    <div class="container">
+      <div class="section-label" data-anim="fade-up" style="color: rgba(255,255,255,0.5);"><span class="dot">+</span> How We Work</div>
+      <h2 class="process-heading" data-anim="fade-up" data-delay="0.1">Our process, simplified</h2>
+      <div class="process-grid">
+        <div class="process-step" data-anim="fade-up" data-delay="0.1">
+          <div class="process-num">01</div>
+          <h3>Discover</h3>
+          <p>We dive deep into your brand, audience, and goals. Research and strategy sessions set the foundation for everything that follows.</p>
+        </div>
+        <div class="process-step" data-anim="fade-up" data-delay="0.2">
+          <div class="process-num">02</div>
+          <h3>Define</h3>
+          <p>We map out user flows, wireframes, and brand architecture. Every decision is backed by data and aligned with business objectives.</p>
+        </div>
+        <div class="process-step" data-anim="fade-up" data-delay="0.3">
+          <div class="process-num">03</div>
+          <h3>Design</h3>
+          <p>Pixel-perfect interfaces come to life with meticulous attention to typography, color, spacing, and micro-interactions.</p>
+        </div>
+        <div class="process-step" data-anim="fade-up" data-delay="0.4">
+          <div class="process-num">04</div>
+          <h3>Deliver</h3>
+          <p>Clean code, rigorous QA, and seamless handoffs. We launch with confidence and support you beyond go-live.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="section-label" data-anim="fade-up" style="justify-content: center;"><span class="dot">+</span> Get Started</div>
+      <h2 class="cta-heading" data-anim="fade-up" data-delay="0.1">Let's build something<br>extraordinary together.</h2>
+      <a href="contact.html" class="btn-primary" data-anim="fade-up" data-delay="0.2" style="font-size: 16px; padding: 18px 36px;">Start a Conversation <span class="arrow-icon">&#8599;</span></a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-newsletter">
+          <h3>Stay updated with Rise news</h3>
+          <form class="footer-email-form" onsubmit="return false;">
+            <input type="email" placeholder="Enter your email" />
+            <button type="submit">&#8599;</button>
+          </form>
+          <div class="footer-social">
+            <a href="#">in</a><a href="#">&#9737;</a><a href="#">f</a><a href="#">&#120143;</a><a href="#">&#9654;</a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="about.html">Studio</a>
+          <a href="works.html">Projects</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div class="footer-logo-text">STODIO AGENCY</div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; Stodio | Designed By <a href="#">Codexzel</a> - Powered By <a href="#">Webflow.</a></p>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="animations.js"></script>
+</body>
+</html>
